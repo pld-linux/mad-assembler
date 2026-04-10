@@ -19,10 +19,16 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 %define		_vimdatadir	%{_datadir}/vim
 
 %ifarch i586
-%define		archopt	-Op2
+%define		archopt	-OpPENTIUM
 %endif
-%ifarch i686 pentium2 pentium3 pentium4 athlon
-%define		archopt	-Op3
+%ifarch i686 pentium2 athlon
+%define		archopt	-OpPENTIUM2
+%endif
+%ifarch pentium3
+%define		archopt	-OpPENTIUM3
+%endif
+%ifarch pentium4
+%define		archopt	-OpPENTIUM4
 %endif
 
 %description
@@ -75,7 +81,7 @@ Składnia Vima dla Mad Assemblera.
 %setup -q -n Mad-Assembler-%{version}
 
 %build
-fpc -Mdelphi -vh -O2 %{?archopt} mads.pas
+fpc -Mdelphi -vh -O3 %{?archopt} mads.pas
 
 %install
 rm -rf $RPM_BUILD_ROOT
