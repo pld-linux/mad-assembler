@@ -31,6 +31,10 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 %define		archopt	-OpPENTIUM4
 %endif
 
+%if 0%{?_enable_debug_packages}
+%define		debugopt -g -gw
+%endif
+
 %description
 MADS is a multi-pass crossassembler designed for 6502 and 65816
 processors. Binaries are generated mainly for Atari 8-bit systems
@@ -81,7 +85,7 @@ Składnia Vima dla Mad Assemblera.
 %setup -q -n Mad-Assembler-%{version}
 
 %build
-fpc -Mdelphi -vh -O3 %{?archopt} mads.pas
+fpc -Mdelphi -vh -O3 %{?archopt} %{?debugopt} mads.pas
 
 %install
 rm -rf $RPM_BUILD_ROOT
